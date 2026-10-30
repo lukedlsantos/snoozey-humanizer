@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.0
+
+First Snoozey release, based on humanizer 3.1.0 by Siqi Chen ([blader/humanizer](https://github.com/blader/humanizer)). Renamed the skill to `snoozey-humanizer` and rebranded the README and package files. The 26 patterns and the rewrite rules are unchanged.
+
+The versions below are upstream humanizer releases. Their issue numbers point to github.com/blader/humanizer.
+
 ## 3.1.0
 
 - Added pattern #26 and section F for replies that re-explain context the reader already has (#269). It acts on replies, not standalone writing. 26 patterns total.

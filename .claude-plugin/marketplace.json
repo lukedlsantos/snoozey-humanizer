@@ -1,14 +1,14 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
-  "name": "humanizer",
+  "name": "snoozey-humanizer",
   "owner": {
-    "name": "blader",
-    "url": "https://github.com/blader"
+    "name": "Luke De Los Santos",
+    "url": "https://github.com/lukedlsantos"
   },
-  "description": "Install Humanizer as a Claude plugin.",
+  "description": "Install Snoozey Humanizer as a Claude plugin.",
   "plugins": [
     {
-      "name": "humanizer",
+      "name": "snoozey-humanizer",
       "source": "./",
       "description": "Rewrite AI-sounding text so it reads like the writer without changing what it says.",
       "license": "MIT",

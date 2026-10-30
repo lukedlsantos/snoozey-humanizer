@@ -1,11 +1,6 @@
-# Humanizer 
+# Snoozey Humanizer
 
-sponsored by [cfo.ai](https://cfo.ai)
-
-[![GitHub stars](https://img.shields.io/github/stars/blader/humanizer?style=flat)](https://github.com/blader/humanizer/stargazers) [![skills.sh installs](https://skills.sh/b/blader/humanizer)](https://skills.sh/blader/humanizer) 
-
-
-Humanizer makes AI-written text sound like a person wrote it, without changing what it says. It is built on Wikipedia's [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing), the guide Wikipedia editors use to catch AI-generated text, and it works in Claude Code, Codex, and any other agent that supports skills.
+Snoozey Humanizer rewrites AI-written text so it sounds like a person wrote it, without changing what it says. It is a Snoozey skill for Claude Code and any other agent that loads skills. Its rules follow Wikipedia's [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing), the guide Wikipedia editors use to catch AI-generated text.
 
 **Before:**
 > I'm thrilled to announce that shared drafts are finally here! 🚀 For months, our own team was drowning in files named final_v7.docx — and we knew there had to be a better way. Now two people can edit the same doc at once, with every change appearing live for both of them. It's not just a feature; it's a whole new way to collaborate. Comments stay anchored to the exact sentence they reference, even as the text around them evolves. And the best part? It's available today on every plan, completely free. Let that sink in.
@@ -13,13 +8,11 @@ Humanizer makes AI-written text sound like a person wrote it, without changing w
 **After:**
 > Shared drafts are out today. For months our own team passed around files named final_v7.docx, so we built a way for two people to edit the same doc at once, with each person's changes showing up live for the other. Comments stay pinned to the sentence they're about, even when the text around them changes. It's free on every plan.
 
-In a blind test, judges preferred Humanizer's rewrite over the original AI text 16 times out of 16 ([#229](https://github.com/blader/humanizer/issues/229)).
-
-Humanizer edits for human readers. Getting past AI detectors is not a goal, and detectors still flag most of its output.
+It edits for human readers. Getting past AI detectors is not a goal, and detectors still flag most of its output.
 
 ## The five strongest tells
 
-These are the most common signs of AI writing, and Humanizer rewrites any of them on sight:
+These are the most common signs of AI writing, and the skill rewrites any of them on sight:
 
 1. **Not X but Y:** "It's not just a feature, it's a shift."
 2. **One-line closers:** "Let that sink in."
@@ -27,45 +20,33 @@ These are the most common signs of AI writing, and Humanizer rewrites any of the
 4. **A staged run-up:** "Here's the thing." "Honestly?"
 5. **Arguing with no one:** "I'm not saying X, but..."
 
-Humanizer checks for [26 patterns](#the-26-patterns) in all.
+It checks for [26 patterns](#the-26-patterns) in all.
 
 ## Installation
 
-Once installed, the skill answers to `/humanizer`.
+Once installed, the skill answers to `/snoozey-humanizer`.
 
-### Claude Code
+### Snoozey website kit
 
-```text
-/plugin marketplace add blader/humanizer
-/plugin install humanizer@humanizer
-```
+The skill ships in the [Snoozey website kit](https://github.com/lukedlsantos/snoozey-website-kit). Run `git pull` in the kit folder, then start a new Claude Code session there.
 
-The plugin answers to `/humanizer:humanizer`. It needs Claude Code 2.1.142 or newer; on older versions, use `npx skills add blader/humanizer --global --agent claude-code`.
+### On your own computer
 
-### Codex
+This repo is private, so you need access to it first.
 
 ```bash
-npx skills add blader/humanizer --global --agent codex
+git clone https://github.com/lukedlsantos/snoozey-humanizer.git
+ln -s "$PWD/snoozey-humanizer" ~/.claude/skills/snoozey-humanizer
 ```
 
-### Claude.ai and Claude Desktop
-
-Download this repository as a ZIP (**Code → Download ZIP**) and upload it as a skill in Settings.
-
-### Other agents
-
-```bash
-npx skills add blader/humanizer --global --agent '*'
-```
-
-This installs Humanizer for every agent the Skills CLI supports, including Gemini CLI, GitHub Copilot, and Windsurf. Leave off `--global` in any command above to install it only in the current project. For an agent the Skills CLI does not know, copy `SKILL.md` into its skill folder.
+The link makes the skill available in every Claude Code session, and `git pull` in the folder updates it. For another agent, copy `SKILL.md` into that agent's skills folder.
 
 ## Usage
 
 Call the skill directly:
 
 ```
-/humanizer
+/snoozey-humanizer
 
 [paste your text here]
 ```
@@ -76,7 +57,7 @@ Or ask in plain language:
 Please humanize this text: [your text]
 ```
 
-To rewrite a file, give Humanizer its path:
+To rewrite a file, give it the path:
 
 ```
 Humanize the prose in docs/launch-post.md
@@ -87,7 +68,7 @@ Humanize the prose in docs/launch-post.md
 If you want the rewrite to sound more like you, include a sample:
 
 ```
-/humanizer
+/snoozey-humanizer
 
 Here's a sample of my writing for voice matching:
 [paste 2-3 paragraphs of your own writing]
@@ -96,18 +77,18 @@ Now humanize this text:
 [paste AI text to humanize]
 ```
 
-Humanizer follows the sample's rhythm, word choice, punctuation, and deliberate quirks, including dashes if you use them.
+The rewrite follows the sample's rhythm, word choice, punctuation, and deliberate quirks, including dashes if you use them.
 
 ## How it works
 
-A language model writes whatever is most likely to come next, so by default it makes the choice that fits the widest range of readers and subjects. A person chooses for one reader and one subject. Every tell Humanizer looks for is a form of that default choice: a sentence that signals importance instead of adding a fact, rhythm or formatting applied by rule, an ordinary fact dressed as a pivotal one, text left over from the chat, or a reply that re-explains what the reader already knows.
+A language model writes whatever is most likely to come next, so by default it makes the choice that fits the widest range of readers and subjects. A person chooses for one reader and one subject. Every tell the skill looks for is a form of that default choice: a sentence that signals importance instead of adding a fact, rhythm or formatting applied by rule, an ordinary fact dressed as a pivotal one, text left over from the chat, or a reply that re-explains what the reader already knows.
 
 > "LLMs use statistical algorithms to guess what should come next. The result tends toward the most statistically likely result that applies to the widest variety of cases."
 > Wikipedia, ["Signs of AI writing"](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing)
 
-Humanizer marks every tell it finds, strongest first. It drafts a rewrite without treating the original structure as fixed, checks the draft against the patterns and the original claims, and then writes the final version. It does not make things up. A name, number, date, quote, citation, or other factual detail must come from the source or the writer, and if a sentence needs a detail that is missing, Humanizer asks instead of inventing one.
+The skill marks every tell it finds, strongest first. It drafts a rewrite without treating the original structure as fixed, checks the draft against the patterns and the original claims, and then writes the final version. It does not make things up. A name, number, date, quote, citation, or other factual detail must come from the source or the writer, and if a sentence needs a detail that is missing, it asks instead of inventing one.
 
-When you paste text, Humanizer shows its work: the first rewrite, a short critique of anything that still sounds artificial, and the final version. Point it at a file and it changes only the prose, leaving code, data, frontmatter, and link targets alone. Personal writing keeps the writer's opinions and quirks. Technical and reference prose stays neutral and plain.
+When you paste text, it shows its work: the first rewrite, a short critique of anything that still sounds artificial, and the final version. Point it at a file and it changes only the prose, leaving code, data, frontmatter, and link targets alone. Personal writing keeps the writer's opinions and quirks. Technical and reference prose stays neutral and plain.
 
 ## The 26 patterns
 
@@ -193,10 +174,9 @@ The patterns are numbered by strength and frequency. The first five justify an e
 >
 > I'd go back, in spring next time, and with better shoes.
 
-## Sources
+## Credits
 
-- [Wikipedia: Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) is the source for the pattern list.
-- [WikiProject AI Cleanup](https://en.wikipedia.org/wiki/Wikipedia:WikiProject_AI_Cleanup) maintains the page.
+Snoozey Humanizer is based on [humanizer](https://github.com/blader/humanizer) by Siqi Chen, released under the MIT license. The pattern list comes from Wikipedia's [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing), which [WikiProject AI Cleanup](https://en.wikipedia.org/wiki/Wikipedia:WikiProject_AI_Cleanup) maintains.
 
 ## Version history
 
@@ -204,6 +184,4 @@ See [CHANGELOG.md](CHANGELOG.md).
 
 ## License
 
-MIT
-
-If Humanizer helps you, a star helps other people find it.
+MIT. See [LICENSE](LICENSE).
