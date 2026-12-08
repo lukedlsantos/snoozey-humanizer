@@ -170,7 +170,7 @@ The patterns are numbered by strength and frequency. The first five justify an e
 
 ## Credits
 
-Snoozey Humanizer is based on [humanizer](https://github.com/blader/humanizer) by Siqi Chen, released under the MIT license. The pattern list comes from Wikipedia's [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing), which [WikiProject AI Cleanup](https://en.wikipedia.org/wiki/Wikipedia:WikiProject_AI_Cleanup) maintains.
+The pattern list comes from Wikipedia's [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing), which [WikiProject AI Cleanup](https://en.wikipedia.org/wiki/Wikipedia:WikiProject_AI_Cleanup) maintains.
 
 ## Version history
 
