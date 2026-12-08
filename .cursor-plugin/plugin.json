@@ -3,7 +3,7 @@
   "description": "Rewrite AI-sounding text so it reads like the writer without changing what it says.",
   "version": "1.0.0",
   "author": {
-    "name": "Luke De Los Santos"
+    "name": "snoozey"
   },
   "homepage": "https://snoozeyai.com",
   "repository": "https://github.com/lukedlsantos/snoozey-humanizer",

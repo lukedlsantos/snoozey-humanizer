@@ -26,13 +26,7 @@ It checks for [26 patterns](#the-26-patterns) in all.
 
 Once installed, the skill answers to `/snoozey-humanizer`.
 
-### Snoozey website kit
-
-The skill ships in the [Snoozey website kit](https://github.com/lukedlsantos/snoozey-website-kit). Run `git pull` in the kit folder, then start a new Claude Code session there.
-
-### On your own computer
-
-This repo is private, so you need access to it first.
+### Claude Code
 
 ```bash
 git clone https://github.com/lukedlsantos/snoozey-humanizer.git

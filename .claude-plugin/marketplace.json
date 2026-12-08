@@ -2,7 +2,7 @@
   "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
   "name": "snoozey-humanizer",
   "owner": {
-    "name": "Luke De Los Santos",
+    "name": "snoozey",
     "url": "https://github.com/lukedlsantos"
   },
   "description": "Install Snoozey Humanizer as a Claude plugin.",

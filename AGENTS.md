@@ -4,7 +4,7 @@ This file explains how to change Snoozey Humanizer without breaking its package 
 
 ## What this repo contains
 
-Snoozey Humanizer is Snoozey's private copy of [humanizer](https://github.com/blader/humanizer) by Siqi Chen (MIT). It is an agent skill written in Markdown. `SKILL.md` is the prompt that agents read. The repo has no build step.
+Snoozey Humanizer is snoozey's public version of [humanizer](https://github.com/blader/humanizer) by Siqi Chen (MIT). It is an agent skill written in Markdown. `SKILL.md` is the prompt that agents read. The repo has no build step.
 
 Keep the skill portable. Do not write instructions that limit it to one or two agent tools.
 
@@ -21,10 +21,10 @@ Keep the skill portable. Do not write instructions that limit it to one or two a
 
 ## Upstream and the website kit
 
-- `origin` is the private repo `lukedlsantos/snoozey-humanizer`. `upstream` is `blader/humanizer`.
+- `origin` is the public repo `lukedlsantos/snoozey-humanizer`. `upstream` is `blader/humanizer`.
 - To take upstream improvements, run `git fetch upstream` and `git merge upstream/main`. Keep the Snoozey name, version, and credits when you resolve conflicts, and add a `CHANGELOG.md` note naming the upstream version.
 - Keep both copyright lines in `LICENSE`. The MIT license requires the original notice in every copy.
-- The Snoozey website kit (`~/CODE/snoozey/teammate-kit`) ships a copy at `.claude/skills/snoozey-humanizer/`. After a change here, copy `SKILL.md` and `LICENSE` into that folder, then commit and push the kit so teammates get it with `git pull`.
+- The Snoozey website kit ships a copy at `.claude/skills/snoozey-humanizer/`. After a change here, copy `SKILL.md` and `LICENSE` into that folder, then commit and push the kit so teammates get it with `git pull`.
 
 ## Rules for changes
 
