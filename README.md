@@ -1,6 +1,6 @@
 # Snoozey Humanizer
 
-Snoozey Humanizer rewrites AI-written text so it sounds like a person wrote it, without changing what it says. It is a Snoozey skill for Claude Code and any other agent that loads skills. Its rules follow Wikipedia's [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing), the guide Wikipedia editors use to catch AI-generated text.
+Snoozey Humanizer rewrites AI-written text so it sounds like a person wrote it, without changing what it says. It is a free [Snoozey](https://snoozeyai.com) skill for Claude Code and any other agent that loads skills. Its rules follow Wikipedia's [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing), the guide Wikipedia editors use to catch AI-generated text.
 
 **Before:**
 > I'm thrilled to announce that shared drafts are finally here! 🚀 For months, our own team was drowning in files named final_v7.docx — and we knew there had to be a better way. Now two people can edit the same doc at once, with every change appearing live for both of them. It's not just a feature; it's a whole new way to collaborate. Comments stay anchored to the exact sentence they reference, even as the text around them evolves. And the best part? It's available today on every plan, completely free. Let that sink in.
